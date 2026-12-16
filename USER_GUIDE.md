@@ -1,6 +1,6 @@
 # ArtCraft-Downloader User Guide
 
-Version 0.5.0 · Copyright © 2026 [DoggByte](https://doggbyte.com) · [License](LICENSE.txt) · [Changelog](CHANGELOG.md) · [Copyright and notices](COPYRIGHT.md)
+Version 0.5.1 · Copyright © 2026 [DoggByte](https://doggbyte.com) · [License](LICENSE.txt) · [Changelog](CHANGELOG.md) · [Copyright and notices](COPYRIGHT.md)
 
 ---
 
@@ -9,6 +9,7 @@ Version 0.5.0 · Copyright © 2026 [DoggByte](https://doggbyte.com) · [License]
 1. [What it does](#1-what-it-does)
 2. [Getting started in five minutes](#2-getting-started-in-five-minutes)
 3. [Installing](#3-installing)
+   - [System requirements](#system-requirements)
 4. [How the downloads are organized](#4-how-the-downloads-are-organized)
 5. [Command reference](#5-command-reference)
 6. [Choosing what to download](#6-choosing-what-to-download)
@@ -28,7 +29,7 @@ Version 0.5.0 · Copyright © 2026 [DoggByte](https://doggbyte.com) · [License]
 
 ## 1. What it does
 
-ArtCraft-Downloader is a small command-line program, with an optional desktop window (the GUI, [section 3.6](#36-the-gui-optional)), that downloads the installers and archives of the **Craft apps** published by storytold on GitHub, and files them into a tidy folder tree: one folder per operating system, then one per app, then one per version.
+ArtCraft-Downloader is a small command-line program, with an optional desktop window (the GUI, [section 3.6](#36-the-gui-optional) and the [GUI guide](GUI_GUIDE.md)), that downloads the installers and archives of the **Craft apps** published by storytold on GitHub, and files them into a tidy folder tree: one folder per operating system, then one per app, then one per version.
 
 The 18 supported apps (the 17 Craft apps and the ArtCraft Launcher, which is released from storytold's `craft-launcher` repository; its name works as `artcraft-launcher` or `craft-launcher`):
 
@@ -50,7 +51,7 @@ What you get:
 - **Resumable.** If your connection drops, run it again and it continues where it stopped.
 - **Verified.** New downloads are checked against the checksums published with each release.
 - **A single file.** No installer, no Python, no other software needed.
-- **A window if you prefer.** The optional GUI lets you tick the apps and the files you want and watch the progress, and shows the exact command it runs ([section 3.6](#36-the-gui-optional)).
+- **A window if you prefer.** The optional GUI lets you tick the apps and the files you want and watch the progress, and shows the exact command it runs ([section 3.6](#36-the-gui-optional), [GUI guide](GUI_GUIDE.md)).
 - **Private.** No analytics, telemetry or tracking, no accounts, and no connection to anything but `github.com` ([section 16](#16-privacy)).
 - **Free.** Free to use for any purpose, including at work (see [section 17](#17-license)). It is not for sale.
 
@@ -98,7 +99,36 @@ To see every option: `artcraft-downloader --help`.
 
 There is nothing to install. ArtCraft-Downloader is one file. You just download it, make it runnable, and run it. The optional GUI is a second file that you put next to it ([3.6](#36-the-gui-optional)).
 
-ArtCraft-Downloader runs on Linux on a 64-bit Intel/AMD computer. Versions up to 0.3.0 also included programs for Windows, macOS and Linux on ARM; these are no longer made, and those versions are no longer available for download. (The program can still *download* the Craft apps for every platform, see [section 6.3](#63-platforms-----os).)
+ArtCraft-Downloader runs on Linux on a 64-bit Intel/AMD computer; the command-line program on any distribution, the GUI on most current ones (see the requirements below). Versions up to 0.3.0 also included programs for Windows, macOS and Linux on ARM; these are no longer made, and those versions are no longer available for download. (The program can still *download* the Craft apps for every platform, see [section 6.3](#63-platforms-----os).)
+
+### System requirements
+
+| | Command-line program | GUI (optional) |
+|---|---|---|
+| Computer | 64-bit Intel/AMD PC (`x86_64`) | 64-bit Intel/AMD PC (`x86_64`) |
+| Linux distribution | **Any.** It is a single static program that brings everything it needs, including the certificates for secure connections, so nothing else has to be installed. It needs Linux kernel 3.2 or newer, which every distribution of the last ten years has. | One with **glibc 2.35 or newer**: see the list below. |
+| Desktop | Not needed. It runs in a terminal, over SSH, on servers and in scheduled jobs. | A graphical desktop (X11 or Wayland) with working OpenGL graphics, as every normal desktop installation has. |
+| Also needed | Internet access to `github.com` (HTTPS), and disk space for the downloads (the full set is well over 17 GB). | The command-line program, in the same folder ([3.6](#36-the-gui-optional)). |
+
+**Distributions the GUI runs on** (glibc 2.35 or newer):
+
+- Ubuntu 22.04 or newer, and the distributions based on it: the Ubuntu flavors (Kubuntu, Xubuntu and the others) 22.04 or newer, Linux Mint 21 or newer, Pop!_OS 22.04 or newer, Zorin OS 17 or newer, elementary OS 7 or newer
+- Debian 12 or newer, and LMDE 6 or newer
+- Fedora 36 or newer
+- Red Hat Enterprise Linux, AlmaLinux and Rocky Linux 10 or newer
+- Rolling distributions that are kept up to date: Arch Linux, Manjaro, EndeavourOS, openSUSE Tumbleweed
+
+**Too old for the GUI:** Ubuntu 20.04 and older, Linux Mint 20 and older, Debian 11 and older, Red Hat Enterprise Linux, AlmaLinux and Rocky Linux 9 and older (glibc 2.34), and distributions without glibc, such as Alpine Linux. The command-line program works on all of them.
+
+**Check your computer**
+
+```
+uname -m                          # must print x86_64 (both programs)
+ldd --version | head -1           # the last number is the glibc version: 2.35 or higher for the GUI
+grep PRETTY_NAME /etc/os-release  # your distribution and its version
+```
+
+For example, `ldd (GNU libc) 2.35` or `ldd (Ubuntu GLIBC 2.35-0ubuntu3) 2.35` means glibc 2.35. If the line says `musl libc` instead, your distribution has no glibc (Alpine Linux, for example): use the command-line program.
 
 ### 3.1 Which file do I need?
 
@@ -106,8 +136,8 @@ Every release on the [Releases page](https://github.com/DoggByte/artcraft-downlo
 
 | File | Use it on |
 |---|---|
-| `artcraft-downloader-linux-x86_64` | The command-line program, for Linux on an Intel/AMD 64-bit PC. This is the one you need. |
-| `artcraft-downloader-gui-linux-x86_64` | The optional GUI (a desktop window), for the same computers with a Linux desktop and glibc 2.35 or newer ([3.6](#36-the-gui-optional)). It needs the command-line program too. |
+| `artcraft-downloader-linux-x86_64` | The command-line program, for any Linux distribution on an Intel/AMD 64-bit PC. This is the one you need. |
+| `artcraft-downloader-gui-linux-x86_64` | The optional GUI (a desktop window), for the same computers with a Linux desktop and glibc 2.35 or newer (see [System requirements](#system-requirements)). It needs the command-line program too. |
 | `SHA256SUMS.txt` | The checksums of both programs (see [3.4](#34-optional-verify-your-download)) |
 | `LICENSE.txt` | The license ([section 17](#17-license)) |
 
@@ -164,7 +194,7 @@ The GUI is a desktop window for ArtCraft-Downloader. It does not download anythi
 
 **What it needs**
 
-- A Linux desktop (X11 or Wayland) on a 64-bit Intel/AMD PC, with glibc 2.35 or newer: Ubuntu 22.04, Debian 12, Fedora 36, Linux Mint 21 or any later version. (Check with `ldd --version`; the first line ends with the glibc version.)
+- A Linux desktop (X11 or Wayland) on a 64-bit Intel/AMD PC, with glibc 2.35 or newer: Ubuntu 22.04, Debian 12, Fedora 36, Linux Mint 21 or any later version. The full list of distributions, and how to check yours, is in [System requirements](#system-requirements).
 - The command-line program. The GUI looks for it next to itself (as `artcraft-downloader` or `artcraft-downloader-linux-x86_64`) and then on your `PATH`, so the simplest is to keep both files in the same folder.
 - For the *Browse…* buttons: the desktop's file dialog service (`xdg-desktop-portal`), which normal desktops already have. Without it, type the path into the field instead.
 
@@ -178,18 +208,18 @@ chmod +x artcraft-downloader-linux-x86_64 artcraft-downloader-gui-linux-x86_64
 
 (You can rename the command-line program to `artcraft-downloader` as in [3.2](#32-give-it-a-simple-name-recommended); the GUI still finds it.) `./artcraft-downloader-gui-linux-x86_64 --version` prints the GUI's version without opening the window.
 
-**The window**
+**How to use it**
 
-- **Downloader program** (top): the command-line program the GUI runs. If it says the program was not found, use *Browse…* to choose it.
-- **Apps**: tick the apps you want (nothing is ticked at first). Each app has a version field; leave it blank for the newest stable release. The magnifier button next to it lists the app's versions, marked S (stable), R (release candidate) or N (nightly), with *Use* to put one into the field and *Copy*.
-- **Which files**: one grid per platform (Windows, Linux, macOS, FreeBSD and the web build). Each cell is one platform, CPU type and installer type, the same as a `--target` ([6.8](#68-exact-combinations-----target)); a row, column or platform name ticks all of it. *This computer* ticks what fits your computer, *Everything* ticks all, *Clear* none. Nothing ticked means all files. *More targets* takes any other `--target`, and a checkbox adds the signatures and extras ([6.9](#69-signatures-and-extras-----extras)). A summary says what will be downloaded.
-- **Download into**: the folder for your collection. Check it before you start: it starts as the folder the GUI was started from.
-- **Start** and **Stop**: *Stop* ends the run; unfinished files stay as `.part` files and resume next time.
-- **Progress** shows each app's status and the size and speed of the file being downloaded, and the **log** shows everything the command-line program prints, with errors in red.
+The **[GUI guide](GUI_GUIDE.md)** explains every part of the window, with pictures: choosing apps and versions, the *Which files* grids, the folder, *Start* and *Stop*, the progress table and its statuses, the log, the light and dark look, and what to do when something goes wrong.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/gui-ready-dark.png">
+  <img src="images/gui-ready-light.png" alt="The GUI window with three apps ticked and the matching terminal command shown under the Start button." width="640">
+</picture>
 
 **What it remembers**
 
-Your ticks, versions, folders and the window size are saved when you close the GUI, in `~/.local/share/artcraft-downloader/`, and loaded the next time. That folder is the only thing the GUI writes besides the downloads; delete it to start fresh ([section 14](#14-uninstalling)).
+Your ticks, versions, folders, the light or dark look and the window size are saved when you close the GUI, in `~/.local/share/artcraft-downloader/`, and loaded the next time. That folder is the only thing the GUI writes besides the downloads; delete it to start fresh ([section 14](#14-uninstalling)).
 
 ---
 
@@ -678,7 +708,7 @@ Being upfront about what version 0.5.0 does not do:
 - **Fixed list of apps.** Only the 18 apps in [section 1](#1-what-it-does) are supported.
 - **Existing files are trusted.** A file that is already in place is not re-downloaded, even if it is damaged, unless you delete it ([section 10](#10-checking-file-integrity)).
 - **It does not delete.** Old versions and leftover files are never removed.
-- **Linux x86_64 only.** The program itself runs only on 64-bit Intel/AMD Linux (it still downloads the Craft apps for every platform). The GUI also needs a Linux desktop with glibc 2.35 or newer ([3.6](#36-the-gui-optional)); on older systems use the command-line program.
+- **Linux x86_64 only.** The program itself runs only on 64-bit Intel/AMD Linux (it still downloads the Craft apps for every platform). The GUI also needs a Linux desktop with glibc 2.35 or newer ([System requirements](#system-requirements)); on older systems use the command-line program.
 - **No self-update.** To update ArtCraft-Downloader itself, download the new version from the Releases page and replace the file. See the [Changelog](CHANGELOG.md) for what changed.
 
 ---

@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-16
+
+### Added
+- GUI: a **Light / Dark** button next to *About* switches the window between a light and a dark look. The choice is saved with the other settings; the GUI starts dark as before. (It cannot follow the desktop's own setting, which Linux does not pass on to the window.) The status colours have darker shades in the light look, so they stay readable.
+- **[GUI guide](GUI_GUIDE.md)**: a complete guide to the GUI, with screenshots of every part of the window in both looks.
+
+### Fixed
+- GUI: lines in the log that are shorter than the log's width were shown centred; they are now left-aligned.
+- GUI: the message for a command-line program older than 0.5.0 said to choose a newer one "below"; the field is at the top of the window.
+
+### Documentation
+- New **System requirements** section (user guide section 3 and README): which computers and Linux distributions the command-line program and the GUI run on, which ones are too old for the GUI, and how to check yours.
+
 ## [0.5.0] - 2026-12-16
 
 ### Added
@@ -74,4 +87,5 @@ First release.
 - Only the 13 apps above are supported.
 
 [Unreleased]: https://github.com/DoggByte/artcraft-downloader/releases
+[0.5.1]: https://github.com/DoggByte/artcraft-downloader/releases/tag/v0.5.1
 [0.5.0]: https://github.com/DoggByte/artcraft-downloader/releases/tag/v0.5.0

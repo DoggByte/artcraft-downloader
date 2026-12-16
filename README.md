@@ -38,10 +38,18 @@ From the **[latest release](https://github.com/DoggByte/artcraft-downloader/rele
 
 | File | What it is |
 |---|---|
-| `artcraft-downloader-linux-x86_64` | The command-line program. A single static program with no other software required; runs on any 64-bit Intel/AMD Linux. |
-| `artcraft-downloader-gui-linux-x86_64` | The optional GUI. Put it in the same folder as the command-line program, which it runs for you. Needs a Linux desktop (X11 or Wayland) with glibc 2.35 or newer: Ubuntu 22.04, Debian 12, Fedora 36, Linux Mint 21 or later. See the [user guide](USER_GUIDE.md#36-the-gui-optional). |
+| `artcraft-downloader-linux-x86_64` | The command-line program. A single static program with no other software required; runs on any 64-bit Intel/AMD Linux distribution. |
+| `artcraft-downloader-gui-linux-x86_64` | The optional GUI. Put it in the same folder as the command-line program, which it runs for you. Needs a Linux desktop with glibc 2.35 or newer (see below). How to use it: [GUI guide](GUI_GUIDE.md). |
 
 Compare your downloads with `SHA256SUMS.txt` from the same release if you want to verify them. Versions 0.3.0 and earlier also had builds for Windows, macOS and Linux on ARM; these are no longer made, and those versions are no longer available for download.
+
+### System requirements
+
+- **Command-line program:** any Linux distribution on a 64-bit Intel/AMD PC (`uname -m` prints `x86_64`). Nothing else to install, and no desktop needed: it also runs over SSH, on servers and in scheduled jobs.
+- **GUI:** a Linux desktop (X11 or Wayland) on a 64-bit Intel/AMD PC with glibc 2.35 or newer: Ubuntu 22.04+ and the distributions based on it (Linux Mint 21+, Pop!_OS 22.04+, Zorin OS 17+, elementary OS 7+), Debian 12+, Fedora 36+, Red Hat Enterprise Linux, AlmaLinux and Rocky Linux 10+, and current Arch Linux, Manjaro, EndeavourOS and openSUSE Tumbleweed.
+- **Too old for the GUI:** Ubuntu 20.04, Debian 11, RHEL/AlmaLinux/Rocky 9 and older, and Alpine Linux (no glibc). The command-line program works there.
+
+Details and how to check your computer: [System requirements](USER_GUIDE.md#system-requirements) in the user guide.
 
 ## Quick start
 
@@ -55,7 +63,12 @@ Compare your downloads with `SHA256SUMS.txt` from the same release if you want t
    ./artcraft-downloader                        # download everything (well over 17 GB)
    ```
 
-Prefer a window? Download `artcraft-downloader-gui-linux-x86_64` into the same folder, `chmod +x` it, and run `./artcraft-downloader-gui-linux-x86_64` (see [The GUI](USER_GUIDE.md#36-the-gui-optional)).
+Prefer a window? Download `artcraft-downloader-gui-linux-x86_64` into the same folder, `chmod +x` it, and run `./artcraft-downloader-gui-linux-x86_64`. The **[GUI guide](GUI_GUIDE.md)** shows how to use it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/gui-ready-dark.png">
+  <img src="images/gui-ready-light.png" alt="The ArtCraft-Downloader GUI: a list of the Craft apps to tick, each with a version field, a Start button, and the matching terminal command." width="720">
+</picture>
 
 ## Common commands
 
@@ -78,6 +91,7 @@ artcraft-downloader --help                                  # every option
 ## Documentation
 
 - **[User guide](USER_GUIDE.md)**: installation on each system, every option, recipes, scheduling, troubleshooting, limitations, FAQ
+- **[GUI guide](GUI_GUIDE.md)**: the optional desktop window, every part of it with screenshots
 - **[Changelog](CHANGELOG.md)**: what changed in each version
 - **[License](LICENSE.txt)** (free to use, not for sale, credit the author if you include it in your own work), **[copyright and notices](COPYRIGHT.md)**, and **[third-party licenses](THIRD_PARTY_LICENSES.txt)**
 
