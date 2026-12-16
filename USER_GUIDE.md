@@ -1,6 +1,6 @@
 # ArtCraft-Downloader User Guide
 
-Version 0.5.1 · Copyright © 2026 [DoggByte](https://doggbyte.com) · [License](LICENSE.txt) · [Changelog](CHANGELOG.md) · [Copyright and notices](COPYRIGHT.md)
+Version 0.6.0 · Copyright © 2026 [DoggByte](https://doggbyte.com) · [License](LICENSE.txt) · [Changelog](CHANGELOG.md) · [Copyright and notices](COPYRIGHT.md)
 
 ---
 
@@ -29,7 +29,7 @@ Version 0.5.1 · Copyright © 2026 [DoggByte](https://doggbyte.com) · [License]
 
 ## 1. What it does
 
-ArtCraft-Downloader is a small command-line program, with an optional desktop window (the GUI, [section 3.6](#36-the-gui-optional) and the [GUI guide](GUI_GUIDE.md)), that downloads the installers and archives of the **Craft apps** published by storytold on GitHub, and files them into a tidy folder tree: one folder per operating system, then one per app, then one per version.
+ArtCraft-Downloader is a small command-line program, with an optional desktop window (the GUI, [section 3.6](#36-the-gui-optional) and the [GUI guide](GUI_GUIDE.md); also available as one file with both), that downloads the installers and archives of the **Craft apps** published by storytold on GitHub, and files them into a tidy folder tree: one folder per operating system, then one per app, then one per version.
 
 The 18 supported apps (the 17 Craft apps and the ArtCraft Launcher, which is released from storytold's `craft-launcher` repository; its name works as `artcraft-launcher` or `craft-launcher`):
 
@@ -55,7 +55,7 @@ What you get:
 - **Private.** No analytics, telemetry or tracking, no accounts, and no connection to anything but `github.com` ([section 16](#16-privacy)).
 - **Free.** Free to use for any purpose, including at work (see [section 17](#17-license)). It is not for sale.
 
-What it does *not* do: it does not install the apps for you, it does not modify your system, and it does not delete anything. It only creates folders and downloads files into the folder you point it at. (The GUI also saves your choices in one settings folder, `~/.local/share/artcraft-downloader/`; see [3.6](#36-the-gui-optional).)
+What it does *not* do: it does not install the apps for you, it does not modify your system, and it does not delete anything. It only creates folders and downloads files into the folder you point it at. All its program files (the command-line program, the GUI and the GUI+CLI file) are portable: they write nothing else anywhere on your computer, not even a settings file ([section 16](#16-privacy)).
 
 > **Independent tool.** ArtCraft-Downloader is made by DoggByte and is not affiliated with storytold or the ArtCraft apps. It downloads files that storytold publishes publicly on GitHub; those files remain subject to their own terms. See [COPYRIGHT.md](COPYRIGHT.md).
 
@@ -63,7 +63,7 @@ What it does *not* do: it does not install the apps for you, it does not modify 
 
 ## 2. Getting started in five minutes
 
-1. **Download the program** (`artcraft-downloader-linux-x86_64`) from the [Releases page](https://github.com/DoggByte/artcraft-downloader/releases/latest) and make it runnable ([section 3](#3-installing)).
+1. **Download the program** (`artcraft-downloader-linux-x64-64bit` for 64-bit Linux, `artcraft-downloader-linux-x86-32bit` for 32-bit Linux) from the [Releases page](https://github.com/DoggByte/artcraft-downloader/releases/latest) and make it runnable ([section 3](#3-installing)).
 2. **Open a terminal** in a folder where you want the downloads to go, and make sure you have free disk space (the full set of all 18 apps is well over **17 GB**).
 3. **Run it.** For example, to download only PhotoCraft:
 
@@ -97,38 +97,43 @@ To see every option: `artcraft-downloader --help`.
 
 ## 3. Installing
 
-There is nothing to install. ArtCraft-Downloader is one file. You just download it, make it runnable, and run it. The optional GUI is a second file that you put next to it ([3.6](#36-the-gui-optional)).
+There is nothing to install. ArtCraft-Downloader is one file. You just download it, make it runnable, and run it. The optional GUI is a second file that you put next to it ([3.6](#36-the-gui-optional)), or you take the GUI+CLI file, which is both in one. All of them are **portable**: they run from any folder, including a USB stick, need no other software installed, and write nothing on your computer except the downloads in the folder you choose. To remove them, delete the files ([section 14](#14-uninstalling)).
 
-ArtCraft-Downloader runs on Linux on a 64-bit Intel/AMD computer; the command-line program on any distribution, the GUI on most current ones (see the requirements below). Versions up to 0.3.0 also included programs for Windows, macOS and Linux on ARM; these are no longer made, and those versions are no longer available for download. (The program can still *download* the Craft apps for every platform, see [section 6.3](#63-platforms-----os).)
+ArtCraft-Downloader runs on Linux on an Intel/AMD computer, 64-bit or 32-bit (each has its own files, [3.1](#31-which-file-do-i-need)); the command-line program on any distribution, the GUI on every desktop distribution from 2017 or later (see the requirements below). Versions up to 0.3.0 also included programs for Windows, macOS and Linux on ARM; these are no longer made, and those versions are no longer available for download. Versions 0.5.0 and 0.5.1 were made for 64-bit Linux only. (The program can still *download* the Craft apps for every platform, see [section 6.3](#63-platforms-----os).)
 
 ### System requirements
 
 | | Command-line program | GUI (optional) |
 |---|---|---|
-| Computer | 64-bit Intel/AMD PC (`x86_64`) | 64-bit Intel/AMD PC (`x86_64`) |
-| Linux distribution | **Any.** It is a single static program that brings everything it needs, including the certificates for secure connections, so nothing else has to be installed. It needs Linux kernel 3.2 or newer, which every distribution of the last ten years has. | One with **glibc 2.35 or newer**: see the list below. |
-| Desktop | Not needed. It runs in a terminal, over SSH, on servers and in scheduled jobs. | A graphical desktop (X11 or Wayland) with working OpenGL graphics, as every normal desktop installation has. |
-| Also needed | Internet access to `github.com` (HTTPS), and disk space for the downloads (the full set is well over 17 GB). | The command-line program, in the same folder ([3.6](#36-the-gui-optional)). |
+| Computer | Intel/AMD PC, 64-bit (`x86_64`) or 32-bit (`i686`, `i386`), with the file made for it. A 32-bit PC needs a CPU with SSE2: Pentium 4, Pentium M, Athlon 64 or newer. | The same |
+| Linux distribution | **Any.** It is a single static program that brings everything it needs, including the certificates for secure connections, so nothing else has to be installed. It needs Linux kernel 3.2 or newer, which every distribution of the last ten years has. | A desktop distribution from **2017 or later** (technically: glibc 2.17 and libxcb 1.12 or newer): see the list below. Nothing has to be installed. |
+| Desktop | Not needed. It runs in a terminal, over SSH, on servers and in scheduled jobs. | A graphical desktop (X11 or Wayland) with working OpenGL graphics, as every normal desktop installation has. It uses the desktop's own display and graphics libraries, which cannot be built into a program. |
+| Also needed | Internet access to `github.com` (HTTPS), and disk space for the downloads (the full set is well over 17 GB). | The command-line program, in the same folder ([3.6](#36-the-gui-optional)), unless you use the GUI+CLI file. |
 
-**Distributions the GUI runs on** (glibc 2.35 or newer):
+**The GUI+CLI file** (the GUI with the command-line program built in) has the requirements of the GUI. Used as the command-line program (with `cli` first, [3.6](#36-the-gui-optional)) it needs no desktop, so it also runs over SSH, on servers and in scheduled jobs, but it still needs glibc 2.17 or newer: every distribution since 2014, except those without glibc, such as Alpine Linux. Where that is a problem, take the command-line program, which runs everywhere.
 
-- Ubuntu 22.04 or newer, and the distributions based on it: the Ubuntu flavors (Kubuntu, Xubuntu and the others) 22.04 or newer, Linux Mint 21 or newer, Pop!_OS 22.04 or newer, Zorin OS 17 or newer, elementary OS 7 or newer
-- Debian 12 or newer, and LMDE 6 or newer
-- Fedora 36 or newer
-- Red Hat Enterprise Linux, AlmaLinux and Rocky Linux 10 or newer
-- Rolling distributions that are kept up to date: Arch Linux, Manjaro, EndeavourOS, openSUSE Tumbleweed
+**Distributions the GUI runs on**, 64-bit:
 
-**Too old for the GUI:** Ubuntu 20.04 and older, Linux Mint 20 and older, Debian 11 and older, Red Hat Enterprise Linux, AlmaLinux and Rocky Linux 9 and older (glibc 2.34), and distributions without glibc, such as Alpine Linux. The command-line program works on all of them.
+- Ubuntu 18.04 or newer, and the distributions based on it: the Ubuntu flavors (Kubuntu, Xubuntu and the others) 18.04 or newer, Linux Mint 19 or newer, Pop!_OS 18.04 or newer, Zorin OS 15 or newer, elementary OS 5 or newer
+- Debian 9 or newer, and LMDE 3 or newer
+- Red Hat Enterprise Linux, AlmaLinux and Rocky Linux 8 or newer
+- Fedora, and the rolling distributions that are kept up to date: Arch Linux, Manjaro, EndeavourOS, openSUSE Tumbleweed
+
+32-bit (most distributions no longer make 32-bit versions):
+
+- Ubuntu 18.04 (its flavors, such as Xubuntu and Lubuntu, had 32-bit versions), and Linux Mint 19
+- Debian 9 to 12, and the 32-bit distributions based on them, such as MX Linux and antiX 17 to 23
+
+**Too old for the GUI:** Ubuntu 16.04 and older, Linux Mint 18 and older, Debian 8 and older, Red Hat Enterprise Linux and CentOS 7 and older, and distributions without glibc, such as Alpine Linux. The command-line program works on all of them.
 
 **Check your computer**
 
 ```
-uname -m                          # must print x86_64 (both programs)
-ldd --version | head -1           # the last number is the glibc version: 2.35 or higher for the GUI
-grep PRETTY_NAME /etc/os-release  # your distribution and its version
+uname -m                          # x86_64: take the 64-bit files; i686 or i386: the 32-bit files
+grep PRETTY_NAME /etc/os-release  # your distribution and its version: compare with the lists above
 ```
 
-For example, `ldd (GNU libc) 2.35` or `ldd (Ubuntu GLIBC 2.35-0ubuntu3) 2.35` means glibc 2.35. If the line says `musl libc` instead, your distribution has no glibc (Alpine Linux, for example): use the command-line program.
+If you are not sure, just try the GUI: on a system that is too old it stops at once with an error message, and changes nothing. The command-line program works anyway.
 
 ### 3.1 Which file do I need?
 
@@ -136,12 +141,18 @@ Every release on the [Releases page](https://github.com/DoggByte/artcraft-downlo
 
 | File | Use it on |
 |---|---|
-| `artcraft-downloader-linux-x86_64` | The command-line program, for any Linux distribution on an Intel/AMD 64-bit PC. This is the one you need. |
-| `artcraft-downloader-gui-linux-x86_64` | The optional GUI (a desktop window), for the same computers with a Linux desktop and glibc 2.35 or newer (see [System requirements](#system-requirements)). It needs the command-line program too. |
-| `SHA256SUMS.txt` | The checksums of both programs (see [3.4](#34-optional-verify-your-download)) |
+| `artcraft-downloader-linux-x64-64bit` | The command-line program for **64-bit** Linux, any distribution on an Intel/AMD 64-bit PC. This is the one most people need. |
+| `artcraft-downloader-linux-x86-32bit` | The command-line program for **32-bit** Linux, any distribution on an Intel/AMD 32-bit PC. |
+| `artcraft-downloader-gui-linux-x64-64bit` | The optional GUI (a desktop window) for **64-bit** Linux with a desktop from 2017 or later (see [System requirements](#system-requirements)). It needs the 64-bit command-line program too. |
+| `artcraft-downloader-gui-linux-x86-32bit` | The optional GUI for **32-bit** Linux, with the same requirements. It needs the 32-bit command-line program too. |
+| `artcraft-downloader-gui-cli-linux-x64-64bit` | The GUI+CLI file for **64-bit** Linux: the GUI with the command-line program built in, so it is the only file you need. Same requirements as the GUI ([System requirements](#system-requirements)). |
+| `artcraft-downloader-gui-cli-linux-x86-32bit` | The GUI+CLI file for **32-bit** Linux. |
+| `SHA256SUMS.txt` | The checksums of all six programs (see [3.4](#34-optional-verify-your-download)) |
 | `LICENSE.txt` | The license ([section 17](#17-license)) |
 
-Not sure what CPU you have? Run `uname -m`: it must print `x86_64`. There are no builds for ARM (`aarch64`), 32-bit or RISC-V computers.
+In each name, `x64-64bit` means 64-bit and `x86-32bit` means 32-bit. Not sure which you have? Run `uname -m`: `x86_64` means 64-bit Linux, `i686`, `i586` or `i386` means 32-bit Linux. Download only the files for your system: a 32-bit system cannot run the 64-bit files. There are no builds for ARM (`aarch64`, `armv7l`) or RISC-V computers.
+
+Versions 0.5.0 and 0.5.1 had only the 64-bit programs, named `artcraft-downloader-linux-x86_64` and `artcraft-downloader-gui-linux-x86_64`.
 
 ### 3.2 Give it a simple name (recommended)
 
@@ -151,7 +162,7 @@ The examples in this guide use the short name `artcraft-downloader`. After downl
 
 ```
 cd ~/Downloads
-mv artcraft-downloader-linux-x86_64 artcraft-downloader
+mv artcraft-downloader-linux-x64-64bit artcraft-downloader    # on 32-bit Linux: artcraft-downloader-linux-x86-32bit
 chmod +x artcraft-downloader          # makes the file runnable (needed once)
 ./artcraft-downloader --version
 ```
@@ -176,7 +187,7 @@ The release includes `SHA256SUMS.txt`. To make sure your copy is exactly what wa
 sha256sum -c SHA256SUMS.txt      # in the download folder, before renaming the file
 ```
 
-It prints `artcraft-downloader-linux-x86_64: OK` (and the same for the GUI) when the files are intact. If you downloaded only one of the two programs, add `--ignore-missing` so the other one is not reported as missing. You can also run `sha256sum artcraft-downloader-linux-x86_64` and compare the long hexadecimal string with the line in `SHA256SUMS.txt`. Do this *before* renaming the file.
+It prints `artcraft-downloader-linux-x64-64bit: OK` (and the same for each other file you have) when the files are intact. Unless you downloaded all six programs, add `--ignore-missing` so the ones you did not download are not reported as missing. You can also run `sha256sum artcraft-downloader-linux-x64-64bit` and compare the long hexadecimal string with the line in `SHA256SUMS.txt`. Do this *before* renaming the file.
 
 ### 3.5 Where should I run it from?
 
@@ -194,19 +205,34 @@ The GUI is a desktop window for ArtCraft-Downloader. It does not download anythi
 
 **What it needs**
 
-- A Linux desktop (X11 or Wayland) on a 64-bit Intel/AMD PC, with glibc 2.35 or newer: Ubuntu 22.04, Debian 12, Fedora 36, Linux Mint 21 or any later version. The full list of distributions, and how to check yours, is in [System requirements](#system-requirements).
-- The command-line program. The GUI looks for it next to itself (as `artcraft-downloader` or `artcraft-downloader-linux-x86_64`) and then on your `PATH`, so the simplest is to keep both files in the same folder.
+- A Linux desktop (X11 or Wayland) on an Intel/AMD PC, from 2017 or later: Ubuntu 18.04, Debian 9, Linux Mint 19, Red Hat Enterprise Linux 8 or any later version (on 32-bit: Ubuntu 18.04 and Debian 9 to 12). Nothing has to be installed. The full list of distributions, and how to check yours, is in [System requirements](#system-requirements).
+- The command-line program with the same bit count: the 64-bit GUI runs the 64-bit command-line program, the 32-bit GUI the 32-bit one. The GUI looks for it next to itself (as `artcraft-downloader`, or under its release name: `artcraft-downloader-linux-x64-64bit` for the 64-bit GUI, `artcraft-downloader-linux-x86-32bit` for the 32-bit GUI) and then on your `PATH`, so the simplest is to keep both files in the same folder.
 - For the *Browse…* buttons: the desktop's file dialog service (`xdg-desktop-portal`), which normal desktops already have. Without it, type the path into the field instead.
 
 **Start it**
 
 ```
 cd ~/Downloads
-chmod +x artcraft-downloader-linux-x86_64 artcraft-downloader-gui-linux-x86_64
-./artcraft-downloader-gui-linux-x86_64
+chmod +x artcraft-downloader-linux-x64-64bit artcraft-downloader-gui-linux-x64-64bit
+./artcraft-downloader-gui-linux-x64-64bit
 ```
 
-(You can rename the command-line program to `artcraft-downloader` as in [3.2](#32-give-it-a-simple-name-recommended); the GUI still finds it.) `./artcraft-downloader-gui-linux-x86_64 --version` prints the GUI's version without opening the window.
+On 32-bit Linux use the `-x86-32bit` files instead: `artcraft-downloader-linux-x86-32bit` and `artcraft-downloader-gui-linux-x86-32bit`.
+
+(You can rename the command-line program to `artcraft-downloader` as in [3.2](#32-give-it-a-simple-name-recommended); the GUI still finds it.) `./artcraft-downloader-gui-linux-x64-64bit --version` prints the GUI's version without opening the window.
+
+**Or: the GUI+CLI file, one file for both**
+
+`artcraft-downloader-gui-cli-linux-x64-64bit` (on 32-bit Linux `artcraft-downloader-gui-cli-linux-x86-32bit`) is the GUI with the command-line program built in. You need no other file, and the window works exactly like the GUI's, except that it has no *Downloader program* field: it runs its own built-in command-line program. Nothing is unpacked or written to disk for that.
+
+```
+chmod +x artcraft-downloader-gui-cli-linux-x64-64bit
+./artcraft-downloader-gui-cli-linux-x64-64bit                                # opens the window
+./artcraft-downloader-gui-cli-linux-x64-64bit cli --apps photocraft          # the command-line program
+./artcraft-downloader-gui-cli-linux-x64-64bit cli --help                     # its options
+```
+
+With `cli` first, everything after it is the command-line program's options, exactly as in this guide: wherever the guide says `artcraft-downloader`, you can write `./artcraft-downloader-gui-cli-linux-x64-64bit cli`. The command shown under *Start* in its window already has the `cli` in it. Without `cli`, `--version` prints the GUI's version, and `cli --version` the built-in command-line program's.
 
 **How to use it**
 
@@ -217,9 +243,9 @@ The **[GUI guide](GUI_GUIDE.md)** explains every part of the window, with pictur
   <img src="images/gui-ready-light.png" alt="The GUI window with three apps ticked and the matching terminal command shown under the Start button." width="640">
 </picture>
 
-**What it remembers**
+**It remembers nothing**
 
-Your ticks, versions, folders, the light or dark look and the window size are saved when you close the GUI, in `~/.local/share/artcraft-downloader/`, and loaded the next time. That folder is the only thing the GUI writes besides the downloads; delete it to start fresh ([section 14](#14-uninstalling)).
+The GUI saves no settings: every time it starts, the form is empty (no apps ticked, the dark look), and when you close it, it writes nothing. That keeps it portable: it leaves no trace on your computer besides the downloads. To repeat a download later, copy the command shown under *Start* (*Copy*) and keep it, or run it in a terminal or a scheduled job ([section 8](#8-keeping-your-collection-up-to-date)). Versions 0.5.0 and 0.5.1 saved their settings in `~/.local/share/artcraft-downloader/`; that folder is no longer used, and you can delete it.
 
 ---
 
@@ -296,6 +322,8 @@ The exact set varies a little between apps (some apps have an extra server packa
 ```
 artcraft-downloader [options] [App ...]
 ```
+
+(With the GUI+CLI file: `artcraft-downloader-gui-cli-linux-x64-64bit cli [options] [App ...]`, see [3.6](#36-the-gui-optional).)
 
 With no options, it downloads the **latest release of all 18 apps**, for **every platform and architecture**, into the **current folder**.
 
@@ -491,7 +519,7 @@ Looks at the computer it is running on and downloads only the files that fit it,
 | Arch Linux, Manjaro, EndeavourOS and similar | `linux` | `pacman` |
 | Any other Linux | `linux` | `appimage` |
 
-The CPU type is the one of the computer (`x64`, since the program runs only on 64-bit Intel/AMD Linux).
+The CPU type is the one the program was made for: `x64` for the 64-bit program, `x86` for the 32-bit program. Few Craft apps publish 32-bit Linux files, so on 32-bit Linux `--native` may find nothing to download; use `--print-native` to see the choice, and `--os`/`--arch`/`--format` to choose other files.
 
 Things to know:
 
@@ -680,7 +708,7 @@ When you used `--os`/`--arch`, only the files you selected are checked; files yo
 |---|---|
 | `command not found` | The current folder is not on your `PATH`. Run it as `./artcraft-downloader`, or move it to a folder on your `PATH` ([3.3](#33-make-it-runnable)). |
 | `Permission denied` | The file is not marked runnable: `chmod +x artcraft-downloader`. If it still fails, the file may be on a drive mounted without permission to run programs (a USB stick, or a `noexec` mount). Copy it to your home folder. |
-| `cannot execute binary file` / `Exec format error` | The program only runs on 64-bit Intel/AMD Linux. Check with `uname -m`; it must print `x86_64` ([3.1](#31-which-file-do-i-need)). |
+| `cannot execute binary file` / `Exec format error` | The file does not fit your computer: most often the 64-bit file on 32-bit Linux, or a computer that is not Intel/AMD (ARM, for example). Check with `uname -m`: `x86_64` needs the `x64-64bit` files, `i686` or `i386` the `x86-32bit` files ([3.1](#31-which-file-do-i-need)). |
 | `unknown app 'xyz'` | A typo in an app name. `artcraft-downloader --list` shows the valid names. |
 | `unknown platform` / `unknown architecture` / `unknown installer type` | Use one of the names in [section 5](#platform-names). |
 | `--release needs --apps` | Version numbers differ per app, so say which app: `-a photocraft -r 0.8.2`. |
@@ -699,7 +727,7 @@ When you used `--os`/`--arch`, only the files you selected are checked; files yo
 
 ## 12. Limitations
 
-Being upfront about what version 0.5.0 does not do:
+Being upfront about what version 0.6.0 does not do:
 
 - **No proxy support.** The program needs a direct connection to `github.com`. Proxy environment variables (`HTTPS_PROXY` and similar) are ignored.
 - **One download at a time.** Files are fetched one after another. You can run separate copies for different apps in different terminals if you want parallel downloads, but give each one *different apps* and do not point two copies at the same app and folder at the same time.
@@ -708,7 +736,8 @@ Being upfront about what version 0.5.0 does not do:
 - **Fixed list of apps.** Only the 18 apps in [section 1](#1-what-it-does) are supported.
 - **Existing files are trusted.** A file that is already in place is not re-downloaded, even if it is damaged, unless you delete it ([section 10](#10-checking-file-integrity)).
 - **It does not delete.** Old versions and leftover files are never removed.
-- **Linux x86_64 only.** The program itself runs only on 64-bit Intel/AMD Linux (it still downloads the Craft apps for every platform). The GUI also needs a Linux desktop with glibc 2.35 or newer ([System requirements](#system-requirements)); on older systems use the command-line program.
+- **Linux on Intel/AMD only.** The program itself runs only on Intel/AMD Linux, 64-bit or 32-bit (it still downloads the Craft apps for every platform). The GUI also needs a Linux desktop from 2017 or later ([System requirements](#system-requirements)); on older systems use the command-line program. The GUI+CLI file needs glibc 2.17 or newer even when used without its window; only the separate command-line program runs on every distribution.
+- **The GUI does not remember your choices.** It starts with an empty form every time, so that it writes nothing to your computer. Keep the command it shows if you want to repeat a download.
 - **No self-update.** To update ArtCraft-Downloader itself, download the new version from the Releases page and replace the file. See the [Changelog](CHANGELOG.md) for what changed.
 
 ---
@@ -722,7 +751,7 @@ Yes to both. It is free for any purpose, including commercial and business use, 
 Yes, if you credit the author ("Includes ArtCraft-Downloader by DoggByte (https://doggbyte.com)") and do not sell it as a product of its own. Using it only for yourself or inside your own organization needs no credit. See [section 17](#17-license).
 
 **Is this safe to run?**
-It only creates folders and files inside the folder you point it at, and downloads from `github.com`. It does not install anything, change your system's settings, or delete files. The GUI additionally saves its own settings in `~/.local/share/artcraft-downloader/`. You can read the checksums of the program itself in the release's `SHA256SUMS.txt`.
+It only creates folders and files inside the folder you point it at, and downloads from `github.com`. It does not install anything, change your system's settings, or delete files, and neither it nor the GUI (nor the GUI+CLI file) writes any other file (no settings, cache or log). You can read the checksums of the program itself in the release's `SHA256SUMS.txt`.
 
 **Does it collect any data about me?**
 No. There are no analytics, telemetry, accounts or tracking, and it connects only to `github.com`, as a web browser would to download the same files. Section 16 explains exactly what it does and does not do.
@@ -758,7 +787,7 @@ See [section 15](#15-getting-help).
 
 ## 14. Uninstalling
 
-Delete the `artcraft-downloader` file, and the GUI file if you have it. The command-line program installs nothing and keeps no settings; the GUI keeps its settings in `~/.local/share/artcraft-downloader/`, so delete that folder too. Your downloaded collection is just ordinary files and folders; delete or keep them as you like. If you added the program's folder to your `PATH`, remove that entry too.
+Delete the `artcraft-downloader` file, and the GUI or GUI+CLI file if you have it. That is all: none of them installs anything or keeps settings. (Only versions 0.5.0 and 0.5.1 of the GUI kept settings, in `~/.local/share/artcraft-downloader/`; if that folder exists, delete it too.) Your downloaded collection is just ordinary files and folders; delete or keep them as you like. If you added the program's folder to your `PATH`, remove that entry too.
 
 ---
 
@@ -767,20 +796,20 @@ Delete the `artcraft-downloader` file, and the GUI file if you have it. The comm
 - **Website:** <https://doggbyte.com>
 - **Releases, documentation and issue reports:** <https://github.com/DoggByte/artcraft-downloader>
 
-When reporting a problem, please include the output of `artcraft-downloader --version` (and `artcraft-downloader-gui-linux-x86_64 --version` for a problem with the GUI), your operating system and CPU type, the exact command you ran, and the text of any error lines.
+When reporting a problem, please include the output of `artcraft-downloader --version` (and the GUI's `--version`, for example `artcraft-downloader-gui-linux-x64-64bit --version`, for a problem with the GUI; for the GUI+CLI file both its `--version` and its `cli --version`), your operating system and CPU type, the exact command you ran, and the text of any error lines.
 
 ---
 
 ## 16. Privacy
 
-ArtCraft-Downloader does not collect or send any information about you or your computer, and the command-line program stores none. The only thing kept on your computer is the GUI's settings file (your ticks, versions, folders and window size), which never leaves it. There is no tracking of any kind.
+ArtCraft-Downloader does not collect or send any information about you or your computer, and it stores none: neither the command-line program nor the GUI (nor the GUI+CLI file, which is both) keeps a settings file, cache or log. There is no tracking of any kind.
 
 **What it does not do**
 
 - No analytics, telemetry, usage statistics, crash reports or advertising.
 - No accounts, sign-in, registration or license keys.
 - No contact with DoggByte or any server other than GitHub. It never connects to `doggbyte.com`, and it does not check for new versions of itself.
-- No cookies, tokens or stored identifiers, and no personal information is read or sent. It does not read your environment variables or your files other than the downloads it checks.
+- No cookies, tokens or stored identifiers, and no personal information is read or sent. It does not read your files other than the downloads it checks. The command-line program reads no environment variables; the GUI reads only `PATH`, to find the command-line program (see below), and the GUI+CLI file not even that, as it runs its own built-in one.
 
 **What it does on the network**
 
@@ -790,7 +819,7 @@ It connects only to `github.com`, to read the public releases pages of the apps 
 
 - It writes only the files you ask for, into the folders you choose (`<OS>/<App>/<version>/`), plus a temporary `<file>.part` while a download is in progress.
 - The command-line program creates no settings file, cache, log, registry entry or hidden file. Its output is only the text it prints in your terminal.
-- The GUI saves your choices in `~/.local/share/artcraft-downloader/` so it can show them again next time ([3.6](#36-the-gui-optional)). That file stays on your computer. The GUI itself makes no network connections: it only runs the command-line program, which it looks for next to itself and on your `PATH`. (Like any desktop program it talks to your desktop, and for *Browse…* to the desktop's file dialog service.)
+- The GUI does not either: it saves no settings ([3.6](#36-the-gui-optional)), and it tells the graphics driver not to keep a shader cache (by setting `MESA_SHADER_CACHE_DISABLE` and `__GL_SHADER_DISK_CACHE` for itself only, unless you set them yourself), which drivers would otherwise write into `~/.cache`. If the GUI is closed or ends in any other way during a download, the download stops with it; nothing keeps running in the background. The GUI makes no network connections: it only runs the command-line program, which it looks for next to itself and on your `PATH` (the GUI+CLI file runs itself as the command-line program instead). (Like any desktop program it talks to your desktop, and for *Browse…* to the desktop's file dialog service.)
 - It reads the files it downloaded to check their SHA-256 checksums.
 - With `--native`, `--target native` or `--print-native` it looks at the operating system, the CPU type and, on Linux, the `/etc/os-release` file to choose which files fit your computer. This stays on your computer and is not sent anywhere.
 
@@ -806,7 +835,7 @@ The apps you download (PhotoCraft, FilmCraft, the ArtCraft Launcher and the rest
 
 ## 17. License
 
-ArtCraft-Downloader is Copyright © 2026 [DoggByte](https://doggbyte.com) and is released under the **ArtCraft-Downloader Free Use License**. It covers both programs, the command-line program and the GUI, and their documentation, together or each on its own. The full terms are in [`LICENSE.txt`](LICENSE.txt), which is what counts; this is a plain-language summary.
+ArtCraft-Downloader is Copyright © 2026 [DoggByte](https://doggbyte.com) and is released under the **ArtCraft-Downloader Free Use License**. It covers both programs, the command-line program and the GUI, and their documentation, together or each on its own; the GUI+CLI file is the two programs together. The full terms are in [`LICENSE.txt`](LICENSE.txt), which is what counts; this is a plain-language summary.
 
 **You may**
 

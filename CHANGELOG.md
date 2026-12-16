@@ -5,6 +5,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-16
+
+### Added
+- **GUI+CLI in one file:** `artcraft-downloader-gui-cli-linux-x64-64bit` and `artcraft-downloader-gui-cli-linux-x86-32bit` are the GUI with the command-line program built in, so one file is all you need. Started plainly it opens the window, which runs its own built-in downloader (it has no *Downloader program* field, and nothing is unpacked or written to disk); with `cli` first it is the command-line program (`./artcraft-downloader-gui-cli-linux-x64-64bit cli --apps photocraft`), which needs no desktop. It has the GUI's system requirements (glibc 2.17 or newer). The separate command-line program and GUI stay as they are.
+- **32-bit Linux:** the command-line program and the GUI are now also made for 32-bit Intel/AMD Linux (`uname -m` prints `i686` or `i386`; the CPU needs SSE2, as every Pentium 4, Pentium M, Athlon 64 and newer has). The 32-bit command-line program runs on any 32-bit distribution, the 32-bit GUI on Ubuntu 18.04 and Debian 9 to 12 and the distributions based on them.
+- **Fully portable:** both programs run from any folder, need nothing installed, and write nothing on your computer except the downloads in the folder you choose. Removing them means deleting the files.
+
+### Changed
+- **The GUI runs on much older systems:** every desktop Linux from 2017 or later (Ubuntu 18.04+, Debian 9+, Linux Mint 19+, Red Hat Enterprise Linux, AlmaLinux and Rocky Linux 8+), instead of only those with glibc 2.35 or newer (Ubuntu 22.04+, Debian 12+).
+- **The GUI no longer saves settings.** It starts with an empty form every time and writes nothing when it closes, so it leaves no trace (until 0.5.1 it kept your choices in `~/.local/share/artcraft-downloader/`; that folder is no longer used and can be deleted). To repeat a download, keep the command it shows.
+- The GUI asks the graphics driver not to keep a shader cache in `~/.cache` (Mesa and NVIDIA otherwise do for every OpenGL program).
+- When the GUI ends during a download in any way (also when it is killed or crashes), the download now stops with it instead of running on unseen. Its `.part` file resumes on the next run, as after *Stop*.
+- **New file names** that say plainly which programs are 64-bit and which are 32-bit. The old name `...-linux-x86_64` could be read as "x86 and 64-bit", as if one file covered both:
+
+  | Up to 0.5.1 | From 0.6.0 |
+  |---|---|
+  | `artcraft-downloader-linux-x86_64` | `artcraft-downloader-linux-x64-64bit` |
+  | (none) | `artcraft-downloader-linux-x86-32bit` |
+  | `artcraft-downloader-gui-linux-x86_64` | `artcraft-downloader-gui-linux-x64-64bit` |
+  | (none) | `artcraft-downloader-gui-linux-x86-32bit` |
+
+- The GUI looks for the command-line program of its own bit count next to it: `artcraft-downloader-linux-x64-64bit` (the 64-bit GUI also still finds the old name `artcraft-downloader-linux-x86_64`) or `artcraft-downloader-linux-x86-32bit`, as before after the plain name `artcraft-downloader`.
+
 ## [0.5.1] - 2026-12-16
 
 ### Added
@@ -87,5 +110,6 @@ First release.
 - Only the 13 apps above are supported.
 
 [Unreleased]: https://github.com/DoggByte/artcraft-downloader/releases
+[0.6.0]: https://github.com/DoggByte/artcraft-downloader/releases/tag/v0.6.0
 [0.5.1]: https://github.com/DoggByte/artcraft-downloader/releases/tag/v0.5.1
 [0.5.0]: https://github.com/DoggByte/artcraft-downloader/releases/tag/v0.5.0

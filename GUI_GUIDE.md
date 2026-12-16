@@ -1,6 +1,6 @@
 # ArtCraft-Downloader GUI Guide
 
-Version 0.5.1 · Copyright © 2026 [DoggByte](https://doggbyte.com) · [User guide](USER_GUIDE.md) · [License](LICENSE.txt) · [Changelog](CHANGELOG.md)
+Version 0.6.0 · Copyright © 2026 [DoggByte](https://doggbyte.com) · [User guide](USER_GUIDE.md) · [License](LICENSE.txt) · [Changelog](CHANGELOG.md)
 
 The GUI is the optional desktop window of ArtCraft-Downloader. This guide shows every part of it. For the downloader itself (what it downloads, how the folders are organized, every option) see the [user guide](USER_GUIDE.md).
 
@@ -26,7 +26,7 @@ The pictures in this guide follow your GitHub theme: you see the window's light 
 12. [Log](#12-log)
 13. [Closing the window during a download](#13-closing-the-window-during-a-download)
 14. [Small windows](#14-small-windows)
-15. [What the GUI remembers](#15-what-the-gui-remembers)
+15. [Portable: what the GUI keeps](#15-portable-what-the-gui-keeps)
 16. [Troubleshooting](#16-troubleshooting)
 
 ---
@@ -38,13 +38,18 @@ The GUI is a form for the command-line program. You tick the apps and the files 
 - **It downloads nothing itself.** Every download is done by the command-line program, exactly as if you had typed the command. The results are the same, in the same folders.
 - **It always shows the command.** You can copy it and run it in a terminal or a scheduled job ([section 10](#10-same-thing-in-a-terminal)).
 - **It connects to nothing.** Only the command-line program connects to `github.com`, to read the release lists and download the files.
+- **It is portable.** Nothing to install, and it writes nothing on your computer: no settings, no cache ([section 15](#15-portable-what-the-gui-keeps)).
+
+It comes in two forms: the **GUI** alone, which runs the command-line program file next to it, and the **GUI+CLI** file, which has the command-line program built in and needs nothing else. Their windows are the same, except that the GUI+CLI has no *Downloader program* field ([section 5](#5-the-top-of-the-window)).
 
 ---
 
 ## 2. What you need
 
-- A Linux desktop (X11 or Wayland) on a 64-bit Intel/AMD PC with **glibc 2.35 or newer**: Ubuntu 22.04, Debian 12, Fedora 36, Linux Mint 21 or any later version, and the other distributions listed in [System requirements](USER_GUIDE.md#system-requirements).
-- The **command-line program**, `artcraft-downloader-linux-x86_64`, version 0.5.0 or newer, from the same release.
+- A Linux desktop (X11 or Wayland) on an Intel/AMD PC, **from 2017 or later**: on 64-bit, Ubuntu 18.04, Debian 9, Linux Mint 19, Red Hat Enterprise Linux 8 or any later version; on 32-bit, Ubuntu 18.04 and Debian 9 to 12; and the other distributions listed in [System requirements](USER_GUIDE.md#system-requirements). Nothing has to be installed.
+- The GUI for your system: `artcraft-downloader-gui-linux-x64-64bit` on 64-bit Linux, `artcraft-downloader-gui-linux-x86-32bit` on 32-bit Linux (`uname -m` prints `x86_64` on 64-bit, `i686` or `i386` on 32-bit).
+- The **command-line program** with the same bit count, version 0.5.0 or newer, from the same release: `artcraft-downloader-linux-x64-64bit` or `artcraft-downloader-linux-x86-32bit`.
+- Or, instead of these two files, the **GUI+CLI** file alone: `artcraft-downloader-gui-cli-linux-x64-64bit` on 64-bit Linux, `artcraft-downloader-gui-cli-linux-x86-32bit` on 32-bit Linux.
 - For the *Browse…* buttons: the desktop's file dialog service (`xdg-desktop-portal`), which normal desktops already have. Without it you can type the paths instead.
 
 ---
@@ -55,13 +60,25 @@ Download both programs from the [latest release](https://github.com/DoggByte/art
 
 ```
 cd ~/Downloads
-chmod +x artcraft-downloader-linux-x86_64 artcraft-downloader-gui-linux-x86_64
-./artcraft-downloader-gui-linux-x86_64
+chmod +x artcraft-downloader-linux-x64-64bit artcraft-downloader-gui-linux-x64-64bit
+./artcraft-downloader-gui-linux-x64-64bit
 ```
 
-**How the GUI finds the command-line program:** it looks for `artcraft-downloader` or `artcraft-downloader-linux-x86_64` in its own folder (and a few folders above it), then on your `PATH`. Keeping both files in one folder is the simplest. You can rename the command-line program to `artcraft-downloader` ([user guide 3.2](USER_GUIDE.md#32-give-it-a-simple-name-recommended)); the GUI still finds it. If it finds none, choose it yourself ([section 5](#5-the-top-of-the-window)).
+On 32-bit Linux use `artcraft-downloader-linux-x86-32bit` and `artcraft-downloader-gui-linux-x86-32bit` instead.
 
-`./artcraft-downloader-gui-linux-x86_64 --version` prints the GUI's version without opening the window.
+**How the GUI finds the command-line program:** it looks for `artcraft-downloader`, or for the command-line program's release name with the same bit count as the GUI (`artcraft-downloader-linux-x64-64bit` for the 64-bit GUI, `artcraft-downloader-linux-x86-32bit` for the 32-bit GUI), in its own folder (and a few folders above it), then on your `PATH`. Keeping both files in one folder is the simplest. You can rename the command-line program to `artcraft-downloader` ([user guide 3.2](USER_GUIDE.md#32-give-it-a-simple-name-recommended)); the GUI still finds it. If it finds none, choose it yourself ([section 5](#5-the-top-of-the-window)).
+
+`./artcraft-downloader-gui-linux-x64-64bit --version` (or `./artcraft-downloader-gui-linux-x86-32bit --version`) prints the GUI's version without opening the window.
+
+**The GUI+CLI file** needs no second file:
+
+```
+cd ~/Downloads
+chmod +x artcraft-downloader-gui-cli-linux-x64-64bit
+./artcraft-downloader-gui-cli-linux-x64-64bit
+```
+
+It runs its own built-in command-line program, so there is nothing to find. You can also use it as the command-line program in a terminal: put `cli` first, then the options, for example `./artcraft-downloader-gui-cli-linux-x64-64bit cli --apps photocraft` ([user guide 3.6](USER_GUIDE.md#36-the-gui-optional)). `--version` prints the GUI's version, `cli --version` the built-in command-line program's.
 
 ---
 
@@ -77,7 +94,7 @@ From top to bottom:
 | Part | What it is for |
 |---|---|
 | Title bar of the window | The program's name and version, the *Light* / *Dark* button and *About* ([section 5](#5-the-top-of-the-window)) |
-| **Downloader program** | The command-line program the GUI runs ([section 5](#5-the-top-of-the-window)) |
+| **Downloader program** | The command-line program the GUI runs ([section 5](#5-the-top-of-the-window)); not in the GUI+CLI file |
 | **Apps** | Which Craft apps to download, and which version of each ([section 6](#6-apps)) |
 | **Which files** | Which platforms, CPU types and installer types ([section 7](#7-which-files)) |
 | **Download into** | The folder for your collection ([section 8](#8-download-into)) |
@@ -101,13 +118,13 @@ The middle part (Apps to Download into) scrolls when the window is too small for
 
 **Name and version.** Next to *ArtCraft-Downloader* the GUI shows the version of the command-line program it uses (when the window is wide enough; otherwise point at the name to see it).
 
-**Light / Dark.** Switches the window between its light and its dark look. The button is named after the look it switches to. The GUI starts dark, and remembers your choice. (It cannot follow your desktop's light or dark setting by itself: Linux does not pass that setting on to the window.)
+**Light / Dark.** Switches the window between its light and its dark look. The button is named after the look it switches to. The GUI starts dark each time (it saves no settings, [section 15](#15-portable-what-the-gui-keeps)). (It cannot follow your desktop's light or dark setting by itself: Linux does not pass that setting on to the window.)
 
 **About.** Shows the GUI's version, the version and license summary of the command-line program, and the copyright and "not affiliated" notices. *Close* closes it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/gui-about-dark.png">
-  <img src="images/gui-about-light.png" alt="The About window over the GUI: ArtCraft-Downloader GUI 0.5.1, the copyright line, the downloader's version and links, the license summary and the not-affiliated notice, with a Close button." width="800">
+  <img src="images/gui-about-light.png" alt="The About window over the GUI: ArtCraft-Downloader GUI 0.6.0, the copyright line, the downloader's version and links, the license summary and the not-affiliated notice, with a Close button." width="800">
 </picture>
 
 **Downloader program.** The full path of the command-line program the GUI runs. It is filled in for you when the GUI finds the program ([section 3](#3-install-and-start)). To use another one, type its path and press Enter, or click *Browse…* and choose the file. The GUI then asks that program for its list of apps; if this fails, a red message under the field says why, for example:
@@ -115,7 +132,7 @@ The middle part (Apps to Download into) scrolls when the window is too small for
 - *artcraft-downloader was not found. Choose the CLI binary.*: the GUI found no command-line program. Choose it with *Browse…*.
 - *cannot run …*: the file is not a runnable program (did you `chmod +x` it?), or not the command-line program.
 
-The field cannot be changed while a download runs.
+The field cannot be changed while a download runs. The GUI+CLI file has no such field: it always runs its own built-in command-line program. If that fails, the red message says why, for example *cannot find this program's own file, which also is the downloader* (the file was moved or deleted while it was running: start it again).
 
 ---
 
@@ -217,7 +234,7 @@ When the run ends, a message next to the buttons (and at the end of the log) say
 
 ## 10. Same thing in a terminal
 
-Under the buttons, the GUI shows the exact command it runs (or would run) for the current choices. It changes as you tick and type.
+Under the buttons, the GUI shows the exact command it runs (or would run) for the current choices. It changes as you tick and type. In the GUI+CLI file the command is that file with `cli` after it, so it works without the separate command-line program.
 
 - **Copy** copies it, to paste into a terminal.
 - The arrow before the title folds it away or shows it again.
@@ -285,15 +302,17 @@ Everything stays usable; there is just more scrolling.
 
 ---
 
-## 15. What the GUI remembers
+## 15. Portable: what the GUI keeps
 
-When you close it, the GUI saves your ticks, versions, folders, the folded or open state of the command and the log, the light or dark look and the window size, and shows them again the next time. They are kept in one folder:
+Nothing. The GUI is portable: it runs from any folder (a USB stick, too), and it writes nothing on your computer besides the downloads the command-line program makes in the folder you choose.
 
-```
-~/.local/share/artcraft-downloader/
-```
+- **No settings.** Every start begins with an empty form: no apps ticked, the dark look, the command and the log open. When you close the GUI, nothing is saved. To repeat a download, copy the command under *Start* ([section 10](#10-same-thing-in-a-terminal)) and keep it.
+- **No cache.** The GUI tells the graphics driver not to keep a shader cache in `~/.cache`, which drivers otherwise do for every OpenGL program.
+- **Nothing left running.** When the GUI ends during a download, however it ends (closed, killed, crashed), the download stops with it. The unfinished file stays as a `.part` file and resumes the next time.
 
-That folder is the only thing the GUI writes besides your downloads. To start with a clean form, close the GUI and delete the folder. The log and the versions lists are not saved.
+The GUI+CLI file keeps nothing either: it runs its built-in command-line program straight from its own file, without unpacking anything.
+
+To remove the GUI, delete its file. Versions 0.5.0 and 0.5.1 saved their settings in `~/.local/share/artcraft-downloader/`; that folder is no longer used, and you can delete it.
 
 ---
 
@@ -301,12 +320,12 @@ That folder is the only thing the GUI writes besides your downloads. To start wi
 
 | Problem | What to do |
 |---|---|
-| Starting the GUI prints `version 'GLIBC_2.35' not found` | Your Linux is too old for the GUI (it needs glibc 2.35 or newer, see [System requirements](USER_GUIDE.md#system-requirements)). Use the command-line program; it runs everywhere. |
-| Nothing happens, or an error about the display, when starting it over SSH or on a server | The GUI needs a desktop. Without one, use the command-line program: copy the command from the GUI on another computer ([section 10](#10-same-thing-in-a-terminal)). |
+| Starting the GUI prints an error such as `version 'GLIBC_2.17' not found` or `failed to load libxcb` | Your Linux is too old for the GUI (it needs a desktop from 2017 or later, see [System requirements](USER_GUIDE.md#system-requirements)). Use the command-line program; it runs everywhere. |
+| Nothing happens, or an error about the display, when starting it over SSH or on a server | The GUI needs a desktop. Without one, use the command-line program (or the GUI+CLI file with `cli` first): copy the command from the GUI on another computer ([section 10](#10-same-thing-in-a-terminal)). |
 | *Browse…* does nothing | Your desktop has no file dialog service (`xdg-desktop-portal`). Type the path into the field instead. |
 | *artcraft-downloader was not found. Choose the CLI binary.* | Put the command-line program into the same folder as the GUI, or choose it with *Browse…* next to *Downloader program*. |
 | *This artcraft-downloader is older than 0.5.0 and cannot download by these ticks.* | The chosen command-line program is too old for the *Which files* grid. Download the current one and choose it at the top of the window. |
 | *This computer* is greyed out | The kind of file that fits your computer has no box in the grid. Tick what you need, or type it in *More targets*. |
 | A download fails, or *problems* / *error* in Progress | Read the red lines in the log. The [user guide's troubleshooting](USER_GUIDE.md#11-troubleshooting) explains the downloader's messages. |
 
-To report a problem, include the output of `./artcraft-downloader-gui-linux-x86_64 --version` and of the command-line program's `--version`, and the log (*Copy*). See [user guide section 15](USER_GUIDE.md#15-getting-help).
+To report a problem, include the output of the GUI's `--version` (for example `./artcraft-downloader-gui-linux-x64-64bit --version`) and of the command-line program's `--version` (for the GUI+CLI file: its `cli --version`), and the log (*Copy*). See [user guide section 15](USER_GUIDE.md#15-getting-help).

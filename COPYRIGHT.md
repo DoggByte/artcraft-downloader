@@ -3,7 +3,7 @@
 **ArtCraft-Downloader**
 Copyright © 2026 DoggByte
 
-ArtCraft-Downloader is **free to use** and is licensed under the **ArtCraft-Downloader Free Use License**: see [`LICENSE.txt`](LICENSE.txt) for the full, binding terms. The license covers both programs, the command-line program and the GUI, and their documentation, together or each on its own. In short:
+ArtCraft-Downloader is **free to use** and is licensed under the **ArtCraft-Downloader Free Use License**: see [`LICENSE.txt`](LICENSE.txt) for the full, binding terms. The license covers both programs, the command-line program and the GUI, and their documentation, together or each on its own; the GUI+CLI file is the two programs together. In short:
 
 - Allowed: free to use for any purpose, including at work.
 - Allowed: free to share, unmodified, at no charge.
@@ -30,4 +30,4 @@ The software is provided "as is", without warranty of any kind, and the author i
 
 ## Third-party software
 
-ArtCraft-Downloader is built with open-source libraries that are compiled into its two programs, the command-line program and the GUI; the GUI also contains fonts that are distributed under their own licenses. Their names, licenses, and full license texts, and which program contains each, are listed in [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt).
+ArtCraft-Downloader is built with open-source libraries that are compiled into its programs, the command-line program, the GUI and the GUI+CLI file (both in one); the GUI also contains fonts that are distributed under their own licenses. Their names, licenses, and full license texts, and which program contains each, are listed in [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt).
